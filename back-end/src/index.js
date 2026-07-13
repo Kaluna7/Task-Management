@@ -1,15 +1,17 @@
-const express = require("express");
-const cors = require("cors");
+import express from "express";
+import cors from "cors";
+
+import categoryRoutes from "./routes/category.routes.js";
+import taskRoutes from "./routes/task.routes.js";
 
 const app = express();
 
 app.use(cors());
+
 app.use(express.json());
 
-// contoh: app.use("/api/...", require("./routes/..."));
+app.use("/api/categories", categoryRoutes);
 
-app.get("/", (req, res) => {
-  res.json({ message: "API ready" });
-});
+app.use("/api/tasks", taskRoutes);
 
-module.exports = app;
+export default app;
