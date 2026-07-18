@@ -21,3 +21,26 @@
   --color-warning: #f59e0b;
   --color-danger: #ef4444;
 }
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+}

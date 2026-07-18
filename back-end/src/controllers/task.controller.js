@@ -15,7 +15,7 @@ export const createTask = async (req, res) => {
         const category = await Category.findById(categoryId);
 
         if (!category) {
-            res.status(401).json({
+            return res.status(404).json({
                 message : "Category not found!"
             });
         }
